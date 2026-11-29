@@ -32,7 +32,7 @@ cd PROYECTO--PREPARACI-N-DE-LA-MISI-N
 Seleccionar la rama correspondiente a la entrega final. Desde la carpeta que contiene `mision_orbita.py`, ejecutar:
 
 ```bash
-python mision_orbita.py
+python mision_orbita_001.py
 ```
 
 Si el comando anterior no está disponible, utilizar `py mision_orbita.py` en Windows o `python3 mision_orbita.py` en Linux o macOS.
