@@ -1,130 +1,109 @@
-# Misión Órbita – Avance 1: Preparación de la misión
+# Misión Órbita
 
-Simulador básico de exploración espacial en Python. En este primer avance se desarrollan
-cuatro algoritmos independientes que calculan y verifican los recursos necesarios antes
-de autorizar el lanzamiento de una misión.
+Proyecto final de **SOFT-01 Principios de Programación 1** — Universidad CENFOTEC.
 
-Curso: SOFT-01 Principios de Programación 1 – Sección SCP0
-Universidad CENFOTEC – C3-2026
-
-Repositorio: https://github.com/MiguelVC95/PROYECTO--PREPARACI-N-DE-LA-MISI-N
+**Profesor:** Dario Josué Rodríguez Obando  
+**Fecha de entrega:** 30 de noviembre de 2026
 
 ## Integrantes
-- Sharon Avila M
-- Miguel Vargas
-- Marcela Otarola
 
-## Requisitos
-- Python 3 instalado
-- Visual Studio Code (recomendado)
+- Sharon Ávila Matute
+- Marcela Otarola Montoya
+- Miguel Angel Vargas Cedeño
 
-## Descripción de los ejercicios
+## Descripción del proyecto
 
-| Ejercicio | Archivo | Estructura de control | Propósito |
-|---|---|---|---|
-| 1. Cálculo de recursos | `ejercicio1_recursos.py` | Secuencial | Calcula combustible (ida, regreso, reserva y total), oxígeno, energía y provisiones |
-| 2. Verificación de combustible | `ejercicio2_combustible.py` | Condicional simple | Calcula el combustible total y el adicional; advierte si el margen es menor que 10 |
-| 3. Soporte para la tripulación | `ejercicio3_soporte_tripulacion.py` | Condicional doble | Verifica que el oxígeno **y** las provisiones sean suficientes |
-| 4. Autorización de lanzamiento | `ejercicio4_autorizacion.py` | Condicional doble sin anidación | Autoriza solo si combustible (ida + regreso + reserva), oxígeno, energía y provisiones son suficientes |
+Misión Órbita es un sistema interactivo de consola desarrollado en Python que simula la planificación y ejecución de una misión espacial. Integra los ocho algoritmos de los avances anteriores mediante 28 funciones, incluyendo la función principal `ejecutarSistema()`.
 
----
+El programa administra los recursos de la nave, evalúa las condiciones de lanzamiento, simula el viaje y la exploración científica, verifica la posibilidad de regreso y determina el resultado final de la misión. Durante el viaje se contempla un evento de micrometeoritos que afecta el combustible y el oxígeno.
 
-## Estructura del repositorio
+## Requisitos y ejecución
 
-    PROYECTO--PREPARACI-N-DE-LA-MISI-N/
-    ├── README.md
-    ├── avance1/
-    │   ├── ejercicio1_recursos.py
-    │   ├── ejercicio2_combustible.py
-    │   ├── ejercicio3_soporte_tripulacion.py
-    │   └── ejercicio4_autorizacion.py
-    └── documentacion/
-        └── avance1/
-            ├── Avance1_MisionOrbita.pdf
-            ├── ejercicio1_recursos.drawio
-            ├── ejercicio1_recursos.png
-            ├── ejercicio2_combustible.drawio
-            ├── ejercicio2_combustible.png
-            ├── ejercicio3_soporte_tripulacion.drawio
-            ├── ejercicio3_soporte_tripulacion.png
-            ├── ejercicio4_autorizacion.drawio
-            └── ejercicio4_autorizacion.png
+- Python 3.10 o superior (por el uso de `match` y `case`).
+- Una terminal o un editor como Visual Studio Code.
 
----
+Clonar el repositorio:
 
-## Ejecución
-
-### Requisitos
-- Python 3 instalado ([python.org](https://www.python.org/downloads/)).
-- Visual Studio Code (recomendado).
-- No se requieren librerías externas: los programas usan solo la consola.
-
-### 1. Obtener el código
-
-**Opción A – Clonar con Git:**
-
-git clone https://github.com/MiguelVC95/PROYECTO--PREPARACI-N-DE-LA-MISI-N.git 
+```bash
+git clone https://github.com/MiguelVC95/PROYECTO--PREPARACI-N-DE-LA-MISI-N.git
 cd PROYECTO--PREPARACI-N-DE-LA-MISI-N
+```
 
-**Opción B – Descargar ZIP:** botón **Code → Download ZIP** y descomprimir.
-La carpeta se llamará `PROYECTO--PREPARACI-N-DE-LA-MISI-N-main`.
+Seleccionar la rama correspondiente a la entrega final. Desde la carpeta que contiene `mision_orbita.py`, ejecutar:
 
-### 2. Ejecutar los programas
+```bash
+python mision_orbita.py
+```
 
-**Desde Visual Studio Code:** abrir la carpeta del repositorio (**Archivo → Abrir carpeta**),
-abrir el archivo `.py` deseado y presionar **▷ Run Python File**.
+Si el comando anterior no está disponible, utilizar `py mision_orbita.py` en Windows o `python3 mision_orbita.py` en Linux o macOS.
 
-Cada programa solicita los datos en consola. Se deben ingresar **números enteros positivos**
-(excepto el nombre de la misión en el ejercicio 1).
+## Funcionalidades
 
-### 3. Prueba rápida (casos documentados)
+| Opción | Funcionalidad |
+| --- | --- |
+| 1 | Preparar una nueva misión |
+| 2 | Consultar estado de la misión |
+| 3 | Evaluar condiciones de lanzamiento |
+| 4 | Iniciar viaje |
+| 5 | Realizar exploración |
+| 6 | Verificar condiciones para el regreso |
+| 7 | Consultar bitácora |
+| 8 | Consultar y buscar destinos |
+| 9 | Consultar resultados científicos y estadísticas |
+| 10 | Consultar resultados finales de la misión |
+| 11 | Finalizar programa |
 
-| Programa | Datos de entrada | Resultado esperado |
-|---|---|---|
-| Ejercicio 1 | Explorador I, 3, 5 | Total combustible = 90; Oxígeno = 35; Energía = 35; Provisiones = 18 |
-| Ejercicio 2 | 95, 40, 40 | Total = 90; Adicional = 5; muestra advertencia |
-| Ejercicio 3 | 35, 35, 18, 18 | "La nave posee recursos suficientes para la tripulación." |
-| Ejercicio 4 | 50, 40, 40, 50, 35, 40, 35, 25, 18 | "Lanzamiento no autorizado. La misión debe ser revisada." (solo alcanza para llegar) |
+### Destinos disponibles
 
-Los casos de prueba completos (exitosos, límite y de fallo) están en el PDF de documentación.
+| Destino | Ida (días) | Regreso (días) | Valor científico |
+| --- | ---: | ---: | ---: |
+| Luna | 3 | 3 | 30 |
+| Marte | 5 | 5 | 60 |
+| Europa | 7 | 7 | 90 |
 
----
+## Ejemplo de ejecución
 
-## Documentación
+Para reproducir una misión exitosa, seleccionar la opción 1 e ingresar los siguientes datos:
 
-Toda la documentación del Avance 1 se encuentra en [`documentacion/avance1/`](MiguelVC95/PROYECTO--PREPARACI-N-DE-LA-MISI-N).
+| Dato | Valor |
+| --- | --- |
+| Nombre | Selene |
+| Tripulantes | 2 |
+| Destino | 1 (Luna) |
+| Combustible | 100 |
+| Oxígeno | 60 |
+| Energía | 80 |
+| Provisiones | 30 |
 
-| Contenido | Archivo |
-|---|---|
-| Informe completo (portada, tablas de variables, diagramas, casos de prueba y capturas) | [Primer avance - Proyecto Programacion .pdf](PROYECTO--PREPARACI-N-DE-LA-MISI-N/Primer avance - Proyecto Programacion .pdf) |
-| Diagrama Ejercicio 1 – Recursos | [PNG](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaRecursos.drawio.png) · [drawio](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaRecursos.drawio) |
-| Diagrama Ejercicio 2 – Combustible | [PNG](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaCombustible.drawio.png) · [drawio](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaCombustible.drawio) |
-| Diagrama Ejercicio 3 – Soporte tripulación | [PNG](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaSoporteTripulacion.drawio.png) · [drawio](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaSoporteTripulacion.drawio) |
-| Diagrama Ejercicio 4 – Autorización | [PNG](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaAutorizacion.drawio.png) · [drawio](PROYECTO--PREPARACI-N-DE-LA-MISI-N/DiagramaAutorizacion.drawio) |
+Seleccionar las opciones 3 y 4 para autorizar el lanzamiento e iniciar el viaje. Después, seleccionar la opción 5 y realizar las actividades 1, 3 y 2 del menú de exploración. Seleccionar 4 para finalizar la exploración y, desde el menú principal, seleccionar 10 para consultar el resultado final.
 
-- El **PDF** es el documento oficial de la entrega.
-- Los archivos **.png** son los diagramas exportados para lectura.
-- Los archivos **.drawio** son editables: se abren en [app.diagrams.net](https://app.diagrams.net)
-  con **Archivo → Abrir desde → Dispositivo**.
+Resultado esperado: misión exitosa, 38 puntos científicos, una muestra recolectada y regreso posible.
 
----
+## Organización del código
 
-## Restricciones técnicas cumplidas
+El sistema utiliza programación modular, parámetros, valores de retorno, estructuras condicionales, ciclos y validación de entradas.
 
-- Solo consola para entrada y salida, con variables simples y enteros positivos.
-- Sin ciclos, listas, tuplas, diccionarios ni colecciones.
-- Sin funciones `def`, sin librerías ni `import`, sin archivos, JSON ni POO.
-- Constantes en MAYÚSCULAS declaradas al inicio de cada archivo (sin números mágicos).
-- Variables en `snake_case`, indentación de 4 espacios y encabezado completo en cada archivo.
-- Código elaborado en Visual Studio Code como archivos `.py` independientes.
+- **Tuplas:** información fija de los destinos.
+- **Diccionarios:** catálogo de destinos y estado de la misión, recursos y resultados.
+- **Listas:** bitácora y registro de puntuaciones científicas.
 
----
+La función `ejecutarSistema()` coordina el menú principal y controla las operaciones permitidas según el estado de la misión. El programa utiliza constantes y evita variables globales modificables.
 
-## Reglas principales de la misión
+## Casos de prueba
 
-- El combustible total siempre incluye **ida + regreso + reserva de 10 unidades**.
-- Una misión con combustible suficiente **solo para llegar** no se autoriza, porque la tripulación quedaría varada.
-- El viaje de regreso dura la misma cantidad de días que el de ida.
+Se documentaron 37 casos de prueba manuales aprobados (CP-01 a CP-37), con resultados esperados, resultados obtenidos y evidencias de ejecución. Las pruebas abarcan validación de entradas, restricciones de operación, autorización y rechazo del lanzamiento, simulación del viaje, exploración, búsqueda de destinos, estadísticas, ordenamiento ascendente y descendente, condiciones de regreso y cálculo de supervivencia, incluyendo empates entre recursos críticos.
 
+Se comprobaron los cuatro estados finales: misión exitosa, misión parcialmente exitosa, misión sin exploración y misión fallida.
 
+## Documentación y entregables
 
+- `mision_orbita.py`: código fuente integrado.
+- Documentación final en PDF: descripción del sistema, tablas generales y de variables, diagramas de flujo, casos de prueba y evidencias.
+- 28 diagramas de flujo en formato editable Draw.io (`.drawio`) y sus 28 imágenes (`.png`).
+- Avances 1 y 2 del proyecto.
+
+## Repositorio
+
+[Repositorio del proyecto Misión Órbita](https://github.com/MiguelVC95/PROYECTO--PREPARACI-N-DE-LA-MISI-N)
+
+Proyecto desarrollado con fines académicos.
